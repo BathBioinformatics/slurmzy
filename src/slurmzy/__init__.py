@@ -1,15 +1,20 @@
-from pkg_resources import get_distribution
-
 try:
-    __version__ = get_distribution("slurmzy").version
-except:
+    from importlib.metadata import version, PackageNotFoundError
+except ImportError:  # Python < 3.8
     __version__ = "local"
+else:
+    try:
+        __version__ = version("slurmzy")
+    except PackageNotFoundError:
+        __version__ = "local"
 
+from . import sbatch
+from . import job_stats
+from . import ext
 
 __all__ = [
-    "ext",
-    "job_stats",
     "sbatch",
+    "job_stats",
+    "ext",
 ]
 
-from slurmzy import *
